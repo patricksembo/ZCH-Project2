@@ -1,40 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-@php
-    $videos = [
-        [
-            'title' => 'Hospital Orientation',
-            'description' => 'Overview of patient care services and pathways at ZCH.',
-            'type' => 'Hospital Update',
-            'embed' => 'https://www.youtube.com/embed/tgbNymZ7vqY',
-        ],
-        [
-            'title' => 'Maternal & Child Awareness',
-            'description' => 'Community education for maternal and newborn health.',
-            'type' => 'Public Health',
-            'embed' => 'https://www.youtube.com/embed/ysz5S6PUM-U',
-        ],
-        [
-            'title' => 'Emergency Response Readiness',
-            'description' => 'Inside our emergency and ICU preparedness drills.',
-            'type' => 'Emergency',
-            'embed' => 'https://www.youtube.com/embed/ScMzIvxBSi4',
-        ],
-        [
-            'title' => 'Diagnostic Services Spotlight',
-            'description' => 'How lab and imaging teams support faster diagnosis.',
-            'type' => 'Diagnostics',
-            'embed' => 'https://www.youtube.com/embed/jNQXAC9IVRw',
-        ],
-    ];
-
-    $videoHighlights = [
-        ['value' => count($videos), 'label' => 'Featured Videos'],
-        ['value' => '4', 'label' => 'Focus Areas'],
-        ['value' => 'Official', 'label' => 'Hospital Content'],
-    ];
-@endphp
 
 <style>
   .videos-page {
@@ -337,14 +303,14 @@
         </p>
       </div>
 
-      @if ($videos)
+      @if ($videos->isNotEmpty())
         <div class="row">
           @foreach ($videos as $video)
             <div class="col-lg-6 col-md-6">
               <article class="vd-card">
                 <div class="vd-media">
                   <iframe
-                    src="{{ $video['embed'] }}"
+                    src="{{ $video['embed_url'] }}"
                     title="{{ $video['title'] }}"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen

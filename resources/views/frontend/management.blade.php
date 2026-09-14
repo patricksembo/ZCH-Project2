@@ -22,30 +22,27 @@
       </div>
 
       <div class="leadership-hierarchy">
-        <div class="hierarchy-member hierarchy-lead">
-          <img src="{{ asset('images/team/doctormw-2a.jpg') }}" alt="Hospital Director General">
-          <h3>Dr. Saulos Nyirenda</h3>
-          <div class="leadership-box box-dg">Hospital Director General</div>
-        </div>
+        @if ($directorGeneral)
+          <div class="hierarchy-member hierarchy-lead">
+            <img src="{{ \App\Models\HomePage::assetUrl($directorGeneral->photo) ?? asset('images/team/doctormw-2a.jpg') }}" alt="{{ $directorGeneral->title }}">
+            <h3>{{ $directorGeneral->name }}</h3>
+            <div class="leadership-box box-dg">{{ $directorGeneral->title }}</div>
+          </div>
+        @endif
 
         <div class="hierarchy-connector" aria-hidden="true"></div>
         <div class="hierarchy-branch" aria-hidden="true"></div>
 
         <div class="hierarchy-deputies row mt-5">
-          <div class="col-md-6 text-center mb-4 mb-md-0">
-            <div class="hierarchy-member">
-              <img src="{{ asset('images/team/d1.webp') }}" alt="Deputy Hospital Director">
-              <h3>Dr. Delia Munthali Mabedi</h3>
-              <div class="leadership-box box-dhd">Deputy Hospital Director</div>
+          @foreach ($deputyDirectors as $deputy)
+            <div class="col-md-6 text-center mb-4 mb-md-0">
+              <div class="hierarchy-member">
+                <img src="{{ \App\Models\HomePage::assetUrl($deputy->photo) ?? asset('images/team/d1.webp') }}" alt="{{ $deputy->title }}">
+                <h3>{{ $deputy->name }}</h3>
+                <div class="leadership-box box-dhd">{{ $deputy->title }}</div>
+              </div>
             </div>
-          </div>
-          <div class="col-md-6 text-center">
-            <div class="hierarchy-member">
-              <img src="{{ asset('images/team/d3.jpg') }}" alt="Deputy Director">
-              <h3>Dr. Jessica Chakwana</h3>
-              <div class="leadership-box box-dd">Deputy Director</div>
-            </div>
-          </div>
+          @endforeach
         </div>
       </div>
     </div>
@@ -59,36 +56,13 @@
       </div>
 
       <div class="management-grid">
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/d4.jpg') }}" alt="Chief Nursing Officer">
-          <h3>Mrs. Grace Banda</h3>
-          <div class="leadership-box">Chief Nursing Officer</div>
-        </div>
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/doctor-2.jpg') }}" alt="Hospital Administrator">
-          <h3>Mr. John Phiri</h3>
-          <div class="leadership-box">Hospital Administrator</div>
-        </div>
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/d3.jpg') }}" alt="Chief Finance Officer">
-          <h3>Ms. Mary Kachale</h3>
-          <div class="leadership-box">Chief Finance Officer</div>
-        </div>
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/doctor-lab-1.jpg') }}" alt="Human Resource Officer">
-          <h3>Mr. Chipembo Soko</h3>
-          <div class="leadership-box">Human Resource Officer</div>
-        </div>
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/d4.jpg') }}" alt="Procurement Officer">
-          <h3>Mr. David Mzere</h3>
-          <div class="leadership-box">Procurement Officer</div>
-        </div>
-        <div class="hierarchy-member">
-          <img src="{{ asset('images/team/doctor-lab-3.jpg') }}" alt="Public Relations Officer">
-          <h3>Mrs. Catherine Phiri</h3>
-          <div class="leadership-box">Public Relations Officer</div>
-        </div>
+        @foreach ($seniorManagement as $member)
+          <div class="hierarchy-member">
+            <img src="{{ \App\Models\HomePage::assetUrl($member->photo) ?? asset('images/team/d4.jpg') }}" alt="{{ $member->title }}">
+            <h3>{{ $member->name }}</h3>
+            <div class="leadership-box">{{ $member->title }}</div>
+          </div>
+        @endforeach
       </div>
     </div>
   </section>

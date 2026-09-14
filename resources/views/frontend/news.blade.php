@@ -129,127 +129,28 @@
       <div class="col-lg-9">
         <div class="left-side">
 
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/news/news2.jpg" alt="Standard Bank HDU handover"></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>Doctors seeks refurbishes maternity HDU at Zomba Central Hospital</h4>
-              </a>
-              <span>Featured article / Zomba Central Hospital</span>
-              <p>Standard Bank plc has today handed over a refurbished maternity wing high dependency unit (HDU) at Zomba Central Hospital. The bank has spent K210 million in renovating the HDU into a six-bed unit with equipment for monitoring mothers and babies.</p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
+          @foreach ($newsPosts as $post)
+            <div class="item-holder">
+              <div class="image-box">
+                <figure>
+                  <a href="{{ route('frontend.news.show', $post) }}"><img loading="lazy" class="img-fluid" src="{{ \App\Models\HomePage::assetUrl($post->featured_image) ?? asset('images/news/news1.jpg') }}" alt="{{ $post->title }}"></a>
+                </figure>
+              </div>
+              <div class="content-text">
+                <a href="{{ route('frontend.news.show', $post) }}">
+                  <h4>{{ $post->title }}</h4>
+                </a>
+                @if ($post->byline)
+                  <span>{{ $post->byline }}</span>
+                @endif
+                <p>{{ $post->excerpt }}</p>
+                <div class="link-btn">
+                  <a href="{{ route('frontend.news.show', $post) }}" class="btn-style-one">read more</a>
+                </div>
               </div>
             </div>
-          </div>
+          @endforeach
 
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/news/news1.jpg" alt="Standard Bank HDU handover"></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>Standard Bank refurbishes maternity HDU at Zomba Central Hospital</h4>
-              </a>
-              <span>Featured article / Zomba Central Hospital</span>
-              <p>Standard Bank plc has today handed over a refurbished maternity wing high dependency unit (HDU) at Zomba Central Hospital. The bank has spent K210 million in renovating the HDU into a six-bed unit with equipment for monitoring mothers and babies.</p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
-              </div>
-            </div>
-          </div>
-
-
-
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/blog/5a.jpg" alt=""></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>To support patients recovery and improve their experiences of care.</h4>
-              </a>
-              <span>By James Anderson / 08 January 2020</span>
-              <p>Quisque velit nisi, pretium ut lacinia in, elementum id enim. Donec sollicitudin molestie malesuada.
-                Nulla porttitor accumsan
-                tincidunt. Quisque velit nisi, pretium ut lacinia in, elementum id enim.</p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/blog/6a.jpg" alt=""></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>A lesson in Surgery Preparedness - From Hurricane Season</h4>
-              </a>
-              <span>By Garry Moe / 12 January 2020</span>
-              <p>Sed porttitor lectus nibh. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
-                Quisque velit nisi, pretium
-                ut lacinia in, elementum id enim. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
-              </p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/blog/7a.jpg" alt=""></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>A lesson in Surgery Preparedness - From Hurricane Season</h4>
-              </a>
-              <span>By Garry Moe / 12 January 2020</span>
-              <p>Sed porttitor lectus nibh. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
-                Quisque velit nisi, pretium
-                ut lacinia in, elementum id enim. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
-              </p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="item-holder">
-            <div class="image-box">
-              <figure>
-                <a href="single-news.html"><img loading="lazy" class="img-fluid" src="images/blog/8a.jpg" alt=""></a>
-              </figure>
-            </div>
-            <div class="content-text">
-              <a href="single-news.html">
-                <h4>To support patients recovery and improve their experiences of care.</h4>
-              </a>
-              <span>By Luis Morris / 25 January 2020</span>
-              <p>Proin eget tortor risus. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.
-                Praesent sapien massa, convallis
-                a pellentesque nec, egestas non nisi. Vivamus suscipit tortor eget felis porttitor volutpat.</p>
-              <div class="link-btn">
-                <a href="single-news.html" class="btn-style-one">read more</a>
-              </div>
-            </div>
-          </div>
-
-          
           <div class="styled-pagination">
             <ul>
               <li><a class="prev" href="news.html"><span class="fas fa-angle-left" aria-hidden="true"></span></a></li>
@@ -268,27 +169,15 @@
             <div class="text-title">
               <h6>Recent Post</h6>
             </div>
-            <div class="post-item">
-              <img loading="lazy" class="thumb" src="images/news/news1.jpg" alt="recent post thumbnail">
-              <div>
-                <span class="post-date">Featured Story</span>
-                <a class="post-title" href="single-news.html">Standard Bank refurbishes maternity HDU...</a>
+            @foreach ($recentPosts as $post)
+              <div class="post-item">
+                <img loading="lazy" class="thumb" src="{{ \App\Models\HomePage::assetUrl($post->featured_image) ?? asset('images/news/news1.jpg') }}" alt="recent post thumbnail">
+                <div>
+                  <span class="post-date">{{ $post->published_at?->format('M j, Y') ?? 'Featured Story' }}</span>
+                  <a class="post-title" href="{{ route('frontend.news.show', $post) }}">{{ \Illuminate\Support\Str::limit($post->title, 40) }}</a>
+                </div>
               </div>
-            </div>
-            <div class="post-item">
-              <img loading="lazy" class="thumb" src="images/blog/6a.jpg" alt="recent post thumbnail">
-              <div>
-                <span class="post-date">May 25, 2026</span>
-                <a class="post-title" href="single-news.html">Wondering if interior design is dying...</a>
-              </div>
-            </div>
-            <div class="post-item">
-              <img loading="lazy" class="thumb" src="images/blog/7a.jpg" alt="recent post thumbnail">
-              <div>
-                <span class="post-date">May 20, 2019</span>
-                <a class="post-title" href="single-news.html">Low cost interior designing ideas for...</a>
-              </div>
-            </div>
+            @endforeach
           </div>
           <div class="text-title">
             <h6>Search</h6>

@@ -8,8 +8,10 @@ Route::get('/about', [FrontendController::class, 'about'])->name('frontend.about
 Route::get('/management', [FrontendController::class, 'management'])->name('frontend.management');
 Route::get('/facilities', [FrontendController::class, 'facilities'])->name('frontend.facilities');
 Route::get('/appointment', [FrontendController::class, 'appointment'])->name('frontend.appointment');
+Route::post('/appointment', [FrontendController::class, 'submitAppointment'])->name('frontend.appointment.submit');
 Route::get('/audio', [FrontendController::class, 'audio'])->name('frontend.audio');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('frontend.contact');
+Route::post('/contact', [FrontendController::class, 'submitContact'])->name('frontend.contact.submit');
 Route::get('/structure', [FrontendController::class, 'structure'])->name('frontend.structure');
 Route::get('/faq', [FrontendController::class, 'faq'])->name('frontend.faq');
 Route::get('/organogram', [FrontendController::class, 'organogram'])->name('frontend.organogram');
@@ -22,6 +24,7 @@ Route::get('/departments/medical', [FrontendController::class, 'medical'])->name
 Route::get('/services', [FrontendController::class, 'services'])->name('frontend.services');
 Route::get('/doctors', [FrontendController::class, 'doctors'])->name('frontend.doctors');
 Route::get('/news', [FrontendController::class, 'news'])->name('frontend.news');
+Route::get('/news/{newsPost:slug}', [FrontendController::class, 'showNews'])->name('frontend.news.show');
 Route::get('/photos', [FrontendController::class, 'photos'])->name('frontend.photos');
 Route::get('/videos', [FrontendController::class, 'videos'])->name('frontend.videos');
 Route::get('/downloads', [FrontendController::class, 'downloads'])->name('frontend.downloads');

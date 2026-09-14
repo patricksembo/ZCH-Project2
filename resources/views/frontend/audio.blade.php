@@ -226,125 +226,33 @@
     </div>
 
     <div class="audio-grid">
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-microphone-alt"></i></div>
-          <h3 class="audio-title">From crisis to smile</h3>
-          <div class="audio-meta">
-            <span><i class="far fa-user-circle"></i> Grace M.</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 2:15 min</span>
+      @foreach ($audioClips as $clip)
+        <article class="audio-card">
+          <div class="audio-top">
+            <div class="audio-icon"><i class="fas fa-microphone-alt"></i></div>
+            <h3 class="audio-title">{{ $clip->title }}</h3>
+            <div class="audio-meta">
+              @if ($clip->narrator)
+                <span><i class="far fa-user-circle"></i> {{ $clip->narrator }}</span>
+              @endif
+              @if ($clip->duration_label)
+                <span class="duration-badge"><i class="far fa-clock"></i> {{ $clip->duration_label }}</span>
+              @endif
+            </div>
           </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: From crisis to smile">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-comment-dots"></i> Grace shares how pediatric care saved her daughter during a severe malaria crisis.
-        </div>
-      </article>
-
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-hands-helping"></i></div>
-          <h3 class="audio-title">Maternity Moments</h3>
-          <div class="audio-meta">
-            <span><i class="fas fa-user-nurse"></i> Sr. Mary M.</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 3:02 min</span>
+          <div class="audio-player">
+            <audio controls preload="metadata" aria-label="Audio player: {{ $clip->title }}">
+              <source src="{{ $clip->audioUrl() }}" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
           </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: Maternity Moments">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-baby-carriage"></i> Senior nurse Mary reflects on compassionate delivery care and healthy newborns.
-        </div>
-      </article>
-
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-brain"></i></div>
-          <h3 class="audio-title">Mind &amp; Soul</h3>
-          <div class="audio-meta">
-            <span><i class="fas fa-chalkboard-user"></i> Counsellor Hastings</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 2:48 min</span>
-          </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: Mind and Soul">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-leaf"></i> Mental health support, stigma reduction, and recovery journeys at Zomba Central Hospital.
-        </div>
-      </article>
-
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-band-aid"></i></div>
-          <h3 class="audio-title">Second Chance After Surgery</h3>
-          <div class="audio-meta">
-            <span><i class="fas fa-wheelchair"></i> John P.</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 2:30 min</span>
-          </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: Second Chance After Surgery">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-thumbs-up"></i> John narrates his surgery recovery and the post-op care he received from the surgical ward.
-        </div>
-      </article>
-
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-apple-alt"></i></div>
-          <h3 class="audio-title">Living Well with Diabetes</h3>
-          <div class="audio-meta">
-            <span><i class="fas fa-chalkboard"></i> Health Ed. Thandi</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 3:15 min</span>
-          </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: Living Well with Diabetes">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-clinic-medical"></i> Practical nutrition tips and chronic care guidance for patients living with diabetes.
-        </div>
-      </article>
-
-      <article class="audio-card">
-        <div class="audio-top">
-          <div class="audio-icon"><i class="fas fa-truck-medical"></i></div>
-          <h3 class="audio-title">Reaching Remote Villages</h3>
-          <div class="audio-meta">
-            <span><i class="fas fa-people-arrows"></i> Outreach Team</span>
-            <span class="duration-badge"><i class="far fa-clock"></i> 2:55 min</span>
-          </div>
-        </div>
-        <div class="audio-player">
-          <audio controls preload="metadata" aria-label="Audio player: Reaching Remote Villages">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-        <div class="audio-desc">
-          <i class="fas fa-hand-holding-heart"></i> Hear from our outreach lead about vaccine drives and preventive care in rural communities.
-        </div>
-      </article>
+          @if ($clip->description)
+            <div class="audio-desc">
+              <i class="fas fa-comment-dots"></i> {{ $clip->description }}
+            </div>
+          @endif
+        </article>
+      @endforeach
     </div>
 
     <div class="audio-note">

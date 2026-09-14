@@ -110,7 +110,7 @@
       <div class="col-lg-8 mb-4">
         <div class="dl-main">
           <h4 class="dl-title" id="dlHeading">All Vacancies</h4>
-          <p id="dlDesc" class="mb-3" style="color:#5d7699;">Browse all available downloadable resources below.</p>
+          <p id="dlDesc" class="mb-3" style="color:#5d7699;">Browse all available vacancy opportunities below.</p>
           <div id="dlList"></div>
         </div>
       </div>
@@ -127,22 +127,9 @@
 <script src="js/script.js"></script>
 <script>
 (function(){
-  var docs = [
-    {title:'Patient Registration Form', category:'forms', date:'2026-04-12', type:'Form', desc:'Printable form for outpatient and inpatient registration.', file:'#'},
-    {title:'Visiting Hours Guide', category:'guides', date:'2026-03-02', type:'Guide', desc:'Updated visitor access policy and ward-specific hours.', file:'#'},
-    {title:'Maternal Care Information Pack', category:'patient-info', date:'2026-02-16', type:'Patient Info', desc:'Information for antenatal, delivery, and postnatal care pathways.', file:'#'},
-    {title:'Laboratory Request Form', category:'forms', date:'2026-01-25', type:'Form', desc:'Standard request form for laboratory and diagnostics services.', file:'#'},
-    {title:'Infection Prevention Policy', category:'policies', date:'2025-12-10', type:'Policy', desc:'Hospital policy on hygiene, PPE, and infection control protocols.', file:'#'},
-    {title:'Emergency Preparedness Checklist', category:'guides', date:'2025-11-08', type:'Guide', desc:'Preparedness checklist for emergency response and referrals.', file:'#'}
-  ];
+  var docs = @json($docs);
 
-  var categories = [
-    {id:'all', name:'All Documents', desc:'Browse all available downloadable resources below.'},
-    {id:'forms', name:'Forms', desc:'Official forms used across departments and services.'},
-    {id:'guides', name:'Service Guides', desc:'Patient and service process guides for quick reference.'},
-    {id:'policies', name:'Policies', desc:'Policy documents and official operating standards.'},
-    {id:'patient-info', name:'Patient Information', desc:'Educational resources for patients and guardians.'}
-  ];
+  var categories = @json($categories);
 
   var active='all';
   var catsEl=document.getElementById('dlCats');
@@ -163,7 +150,7 @@
   function renderList(){
     var filtered = active==='all' ? docs : docs.filter(function(d){ return d.category===active; });
     if(!filtered.length){
-      listEl.innerHTML = '<div class="dl-empty"><i class="far fa-folder-open fa-2x mb-2"></i><h5>No documents found</h5><p>There are no files in this category right now.</p></div>';
+      listEl.innerHTML = '<div class="dl-empty"><i class="far fa-folder-open fa-2x mb-2"></i><h5>No vacancies found</h5><p>There are no open vacancies in this category right now.</p></div>';
       return;
     }
     listEl.innerHTML = filtered.map(function(d){
@@ -171,8 +158,8 @@
         '<span class="dl-type">'+d.type+'</span>'+
         '<h4>'+d.title+'</h4>'+
         '<p>'+d.desc+'</p>'+
-        '<div class="dl-meta"><i class="far fa-calendar"></i>'+d.date+'</div>'+
-        '<a class="dl-btn" href="'+d.file+'" target="_blank" rel="noopener noreferrer"><i class="fa fa-download mr-1"></i>Download</a>'+
+        '<div class="dl-meta"><i class="far fa-calendar"></i>Closes '+d.date+'</div>'+
+        '<a class="dl-btn" href="'+d.file+'" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-alt mr-1"></i>Apply</a>'+
       '</article>';
     }).join('');
   }

@@ -133,22 +133,9 @@
 <script>
   
 (function(){
-  var docs = [
-    {title:'Patient Registration Form', category:'forms', date:'2026-04-12', type:'Form', desc:'Printable form for outpatient and inpatient registration.', file:'#'},
-    {title:'Visiting Hours Guide', category:'guides', date:'2026-03-02', type:'Guide', desc:'Updated visitor access policy and ward-specific hours.', file:'#'},
-    {title:'Maternal Care Information Pack', category:'patient-info', date:'2026-02-16', type:'Patient Info', desc:'Information for antenatal, delivery, and postnatal care pathways.', file:'#'},
-    {title:'Laboratory Request Form', category:'forms', date:'2026-01-25', type:'Form', desc:'Standard request form for laboratory and diagnostics services.', file:'#'},
-    {title:'Infection Prevention Policy', category:'policies', date:'2025-12-10', type:'Policy', desc:'Hospital policy on hygiene, PPE, and infection control protocols.', file:'#'},
-    {title:'Emergency Preparedness Checklist', category:'guides', date:'2025-11-08', type:'Guide', desc:'Preparedness checklist for emergency response and referrals.', file:'#'}
-  ];
+  var docs = @json($docs);
 
-  var categories = [
-    {id:'all', name:'All Documents', desc:'Browse all available downloadable resources below.'},
-    {id:'forms', name:'Forms', desc:'Official forms used across departments and services.'},
-    {id:'guides', name:'Service Guides', desc:'Patient and service process guides for quick reference.'},
-    {id:'policies', name:'Policies', desc:'Policy documents and official operating standards.'},
-    {id:'patient-info', name:'Patient Information', desc:'Educational resources for patients and guardians.'}
-  ];
+  var categories = @json($categories);
 
   var active='all';
   var catsEl=document.getElementById('dlCats');

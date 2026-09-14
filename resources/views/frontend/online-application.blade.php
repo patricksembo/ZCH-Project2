@@ -49,7 +49,14 @@
         <p>Online Job Application Form</p>
       </div>
 
-      <form action="#" method="POST" enctype="multipart/form-data">
+      @if (session('status'))
+        <div style="margin: 20px 35px 0; padding: 14px 16px; border-radius: 10px; background: #eef6fd; color: #0f4c81; font-weight: 600;">
+          {{ session('status') }}
+        </div>
+      @endif
+
+      <form action="{{ route('frontend.online_application.submit') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
         <!-- Personal Information -->
         <h2 class="section-title">Personal Information</h2>
@@ -57,17 +64,17 @@
         <div class="form-grid">
           <div class="form-group">
             <label>First Name</label>
-            <input type="text" placeholder="Enter first name" required>
+            <input type="text" name="first_name" value="{{ old('first_name') }}" placeholder="Enter first name" required>
           </div>
 
           <div class="form-group">
             <label>Last Name</label>
-            <input type="text" placeholder="Enter last name" required>
+            <input type="text" name="last_name" value="{{ old('last_name') }}" placeholder="Enter last name" required>
           </div>
 
           <div class="form-group">
             <label>Gender</label>
-            <select required>
+            <select name="gender" required>
               <option value="">Select gender</option>
               <option>Male</option>
               <option>Female</option>
@@ -76,27 +83,27 @@
 
           <div class="form-group">
             <label>Date of Birth</label>
-            <input type="date" required>
+            <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" required>
           </div>
 
           <div class="form-group">
             <label>National ID / Passport</label>
-            <input type="text" placeholder="Enter ID number">
+            <input type="text" name="national_id" value="{{ old('national_id') }}" placeholder="Enter ID number">
           </div>
 
           <div class="form-group">
             <label>Phone Number</label>
-            <input type="tel" placeholder="Enter phone number" required>
+            <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="Enter phone number" required>
           </div>
 
           <div class="form-group full-width">
             <label>Email Address</label>
-            <input type="email" placeholder="Enter email address" required>
+            <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter email address" required>
           </div>
 
           <div class="form-group full-width">
             <label>Residential Address</label>
-            <textarea placeholder="Enter full address"></textarea>
+            <textarea name="address" placeholder="Enter full address">{{ old('address') }}</textarea>
           </div>
         </div>
 
@@ -106,7 +113,7 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Department</label>
-            <select>
+            <select name="department">
               <option value="">Select department</option>
               <option>Administration</option>
               <option>Nursing</option>
@@ -121,12 +128,12 @@
 
           <div class="form-group">
             <label>Position Title</label>
-            <input type="text" placeholder="Enter position title">
+            <input type="text" name="position_title" value="{{ old('position_title') }}" placeholder="Enter position title">
           </div>
 
           <div class="form-group">
             <label>Employment Type</label>
-            <select>
+            <select name="employment_type">
               <option value="">Select type</option>
               <option>Full-Time</option>
               <option>Part-Time</option>
@@ -137,7 +144,7 @@
 
           <div class="form-group">
             <label>Years of Experience</label>
-            <input type="number" min="0" placeholder="Years of experience">
+            <input type="number" name="years_experience" value="{{ old('years_experience') }}" min="0" placeholder="Years of experience">
           </div>
         </div>
 
@@ -147,22 +154,22 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Highest Qualification</label>
-            <input type="text" placeholder="e.g. Bachelor's Degree">
+            <input type="text" name="highest_qualification" value="{{ old('highest_qualification') }}" placeholder="e.g. Bachelor's Degree">
           </div>
 
           <div class="form-group">
             <label>Institution Name</label>
-            <input type="text" placeholder="Enter institution name">
+            <input type="text" name="institution_name" value="{{ old('institution_name') }}" placeholder="Enter institution name">
           </div>
 
           <div class="form-group">
             <label>Year Completed</label>
-            <input type="number" placeholder="e.g. 2025">
+            <input type="number" name="year_completed" value="{{ old('year_completed') }}" placeholder="e.g. 2025">
           </div>
 
           <div class="form-group full-width">
             <label>Professional Certifications</label>
-            <textarea placeholder="List any certifications or licenses"></textarea>
+            <textarea name="certifications" placeholder="List any certifications or licenses">{{ old('certifications') }}</textarea>
           </div>
         </div>
 
@@ -173,20 +180,20 @@
           <div class="form-group">
             <label>Curriculum Vitae (CV)</label>
             <div class="upload-box">
-              <input type="file">
+              <input type="file" name="cv_file">
             </div>
           </div>
 
           <div class="form-group">
             <label>Academic Certificates</label>
             <div class="upload-box">
-              <input type="file" multiple>
+              <input type="file" name="academic_certificates[]" multiple>
             </div>
           </div>
 
           <div class="form-group full-width">
             <label>Cover Letter</label>
-            <textarea placeholder="Write your cover letter here..."></textarea>
+            <textarea name="cover_letter" placeholder="Write your cover letter here...">{{ old('cover_letter') }}</textarea>
           </div>
         </div>
 
@@ -194,7 +201,7 @@
         <h2 class="section-title">Declaration</h2>
 
         <div class="checkbox-group">
-          <input type="checkbox" required>
+          <input type="checkbox" name="declaration" value="1" required>
           <label>
             I confirm that the information provided in this application form is accurate and complete to the best of my knowledge.
           </label>

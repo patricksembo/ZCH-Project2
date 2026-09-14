@@ -7,59 +7,6 @@
         'July', 'August', 'September', 'October', 'November', 'December',
     ];
 
-    $eventsByMonth = [
-        0 => [
-            [
-                'title' => 'New Year Health Planning',
-                'date' => '2026-01-10',
-                'venue' => 'Main Board Room',
-                'type' => 'Planning',
-                'image' => asset('images/gallery/gallery-04a1.jpg'),
-                'description' => 'Annual planning for service readiness, departmental priorities, and hospital performance targets.',
-            ],
-        ],
-        2 => [
-            [
-                'title' => 'Maternal & Child Outreach Day',
-                'date' => '2026-03-18',
-                'venue' => 'Maternity Wing',
-                'type' => 'Outreach',
-                'image' => asset('images/services/nu.jpg'),
-                'description' => 'Community maternal and newborn health awareness, education, and referral support activities.',
-            ],
-        ],
-        4 => [
-            [
-                'title' => 'Diagnostic Open Clinic',
-                'date' => '2026-05-22',
-                'venue' => 'Diagnostics Block',
-                'type' => 'Clinic',
-                'image' => asset('images/services/service-three.jpg'),
-                'description' => 'Public diagnostic screening, guidance, and counselling support for patients and families.',
-            ],
-        ],
-        6 => [
-            [
-                'title' => 'Emergency Simulation Drill',
-                'date' => '2026-07-09',
-                'venue' => 'Emergency Unit',
-                'type' => 'Training',
-                'image' => asset('images/facilities/ambulance.jpg'),
-                'description' => 'Emergency and ICU rapid response drill involving multidisciplinary teams and readiness checks.',
-            ],
-        ],
-        9 => [
-            [
-                'title' => 'Medical Review Conference',
-                'date' => '2026-10-16',
-                'venue' => 'Conference Hall',
-                'type' => 'Conference',
-                'image' => asset('images/services/service-one1.jpg'),
-                'description' => 'A medical case review and care quality improvement session for clinical teams and department leads.',
-            ],
-        ],
-    ];
-
     $activeMonth = now()->month - 1;
     $activeYear = 2026;
 @endphp

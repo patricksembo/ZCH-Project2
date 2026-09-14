@@ -163,6 +163,7 @@
   }
 </style>
 <!--footer-main-->
+@php($siteSetting = \App\Models\SiteSetting::current())
 <footer class="footer-main">
   <div class="footer-top">
     <div class="container">
@@ -172,33 +173,40 @@
             <div class="footer-logo">
               <figure>
                 <a href="{{ route('home') }}">
-                  <img loading="lazy" class="img-fluid" src="{{ asset('images/logo4.png') }}" alt="medic">
+                  <img loading="lazy" class="img-fluid" src="{{ \App\Models\HomePage::assetUrl($siteSetting->footer_logo) ?? asset('images/logo4.png') }}" alt="medic">
                 </a>
               </figure>
             </div>
-            <p>Leading the way in medical excellence. Trusted by the community for over 50 years. We are committed to providing quality healthcare services to all.</p>
+            <p>{{ $siteSetting->footer_about_text }}</p>
             <ul class="location-link">
               <li class="item">
                 <i class="fas fa-map-marker-alt"></i>
-                <p>Zomba Central Hospital, P.O Box 21, Zomba, Malawi
-                   Eastern Africa</p>
+                <p>{{ $siteSetting->address }}</p>
               </li>
               <li class="item">
                 <i class="far fa-envelope" aria-hidden="true"></i>
-                <a href="mailto:zch@zomba.mw">
-                  <p>zch@zomba.mw</p>
+                <a href="mailto:{{ $siteSetting->email }}">
+                  <p>{{ $siteSetting->email }}</p>
                 </a>
               </li>
               <li class="item">
                 <i class="fas fa-phone" aria-hidden="true"></i>
-                <p>(265) 999</p>
+                <p>{{ $siteSetting->emergency_phone }}</p>
               </li>
             </ul>
             <ul class="list-inline social-icons">
-              <li class="list-inline-item"><a href="https://facebook.com/themefisher" aria-label="facebook"><i class="fab fa-facebook-f"></i></a></li>
-              <li class="list-inline-item"><a href="https://twitter.com/themefisher" aria-label="twitter"><i class="fab fa-twitter"></i></a></li>
-              <li class="list-inline-item"><a href="https://instagram.com/themefisher" aria-label="instagram"><i class="fab fa-instagram"></i></a></li>
-              <li class="list-inline-item"><a href="https://github.com/themefisher" aria-label="github"><i class="fab fa-github"></i></a></li>
+              @if ($siteSetting->facebook_url)
+                <li class="list-inline-item"><a href="{{ $siteSetting->facebook_url }}" aria-label="facebook"><i class="fab fa-facebook-f"></i></a></li>
+              @endif
+              @if ($siteSetting->twitter_url)
+                <li class="list-inline-item"><a href="{{ $siteSetting->twitter_url }}" aria-label="twitter"><i class="fab fa-twitter"></i></a></li>
+              @endif
+              @if ($siteSetting->instagram_url)
+                <li class="list-inline-item"><a href="{{ $siteSetting->instagram_url }}" aria-label="instagram"><i class="fab fa-instagram"></i></a></li>
+              @endif
+              @if ($siteSetting->github_url)
+                <li class="list-inline-item"><a href="{{ $siteSetting->github_url }}" aria-label="github"><i class="fab fa-github"></i></a></li>
+              @endif
             </ul>
           </div>
         </div>
@@ -239,11 +247,11 @@
           <ul class="footer-contact-list">
             <li>
               <i class="fas fa-phone-volume"></i>
-              +265 (0) 887 682 856 (Toll Free)
+              {{ $siteSetting->ombudsman_phone }}
             </li>
             <li>
               <i class="fas fa-envelope"></i>
-              zchombudsman@gmail.com
+              {{ $siteSetting->ombudsman_email }}
             </li>
           </ul>
         </div>
@@ -288,7 +296,7 @@
   <div class="footer-bottom">
     <div class="container clearfix">
       <div class="copyright-text">
-        <p>&copy; Copyright 2026. Designed &amp; Developed by <a href="https://themefisher.com/">Dep. of E-Government</a></p>
+        <p>{{ $siteSetting->copyright_text }}</p>
       </div>
       <ul class="footer-bottom-link">
         <li>

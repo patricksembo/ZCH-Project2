@@ -1,3 +1,4 @@
+@php($siteSetting = \App\Models\SiteSetting::current())
 <!--header top-->
 <div class="header-top">
   <div class="container">
@@ -12,14 +13,14 @@
           <ul class="top-contact-list">
             <li>
               <i class="fas fa-phone-volume mr-1"></i>
-              <span class="label">Emergency:</span> 999
+              <span class="label">Emergency:</span> {{ $siteSetting->emergency_phone }}
             </li>
             <li>
               <span class="divider">|</span>
             </li>
             <li>
               <i class="fas fa-phone-alt mr-1"></i>
-              <span class="label">Toll Free:</span> +265 (0) 887 682 856
+              <span class="label">Toll Free:</span> {{ $siteSetting->toll_free_phone }}
             </li>
           </ul>
         </div>
@@ -36,7 +37,7 @@
       <div class="col-xl-4 col-lg-3">
         <div class="logo">
           <a href="{{ route('home') }}">
-            <img loading="lazy" class="img-fluid header-logo-image" src="{{ asset('images/logoAQ.png') }}" alt="Zomba Central Hospital">
+            <img loading="lazy" class="img-fluid header-logo-image" src="{{ \App\Models\HomePage::assetUrl($siteSetting->header_logo) ?? asset('images/logoAQ.png') }}" alt="Zomba Central Hospital">
           </a>
         </div>
       </div>
@@ -49,8 +50,8 @@
               </div>
               <strong>Email</strong>
               <br>
-              <a href="mailto:zch@zomba.mw">
-                <span>zch@zomba.mw</span>
+              <a href="mailto:{{ $siteSetting->email }}">
+                <span>{{ $siteSetting->email }}</span>
               </a>
             </li>
             <li class="item text-left">
@@ -59,7 +60,7 @@
               </div>
               <strong>Call Now</strong>
               <br>
-              <span>+265 (0) 887 682 856</span>
+              <span>{{ $siteSetting->toll_free_phone }}</span>
             </li>
           </ul>
           <div class="link-btn text-center text-lg-right">

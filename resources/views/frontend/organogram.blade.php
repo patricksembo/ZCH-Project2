@@ -5,7 +5,7 @@
 <section class="page-title text-center" style="background-image:url(images/background/3a.jpg?v=20260602);">
   <div class="container">
     <div class="title-text">
-      <h1>Organogram</h1>
+      <h1>{{ $organizationPage->organogram_heading }}</h1>
       <ul class="title-menu clearfix">
         <li><a href="index.html">home &nbsp;/</a></li>
         <li>organogram</li>
@@ -20,11 +20,13 @@
   <section class="about-section about-organisation" id="organisational-structure">
     <div class="container">
       <div class="about-section-heading">
-        <h2 class="about-heading">ZCH Organogram</h2>
-        <p class="about-values-intro">Our structured approach to healthcare management and clinical excellence.</p>
+        <h2 class="about-heading">{{ $organizationPage->organogram_heading }}</h2>
+        @if ($organizationPage->organogram_intro)
+          <p class="about-values-intro">{{ $organizationPage->organogram_intro }}</p>
+        @endif
       </div>
       <div class="about-org-chart">
-        <img loading="lazy" src="images/gallery/organogram1.png" alt="ZCH Organisational Chart" class="img-fluid" style="width: 100%; border-radius: 16px; box-shadow: 0 14px 32px rgba(0, 168, 204, 0.15);">
+        <img loading="lazy" src="{{ \App\Models\HomePage::assetUrl($organizationPage->organogram_image) ?? asset('images/gallery/organogram1.png') }}" alt="{{ $organizationPage->organogram_heading }}" class="img-fluid" style="width: 100%; border-radius: 16px; box-shadow: 0 14px 32px rgba(0, 168, 204, 0.15);">
       </div>
     </div>
   </section>
@@ -32,11 +34,15 @@
   <!-- CTA Section -->
   <section class="about-section about-cta text-center" style="background: linear-gradient(rgba(0, 168, 204, 0.9), rgba(0, 168, 204, 0.9)), url('images/background/appoinment.jpg') fixed center center; background-size: cover; color: #fff; padding: 80px 0;">
     <div class="container">
-      <h2 style="color: #fff; font-size: 36px; margin-bottom: 20px;">Dedicated to Your Health & Well-being</h2>
-      <p style="color: #fff; font-size: 18px; max-width: 800px; margin: 0 auto 30px; opacity: 0.9;">Our doors are always open for those in need of compassionate and professional healthcare. Join us in our mission to build a healthier community.</p>
+      <h2 style="color: #fff; font-size: 36px; margin-bottom: 20px;">{{ $organizationPage->cta_title }}</h2>
+      <p style="color: #fff; font-size: 18px; max-width: 800px; margin: 0 auto 30px; opacity: 0.9;">{{ $organizationPage->cta_text }}</p>
       <div class="cta-btns">
-        <a href="contact.html" class="btn-style-one" style="background: #fff; color: #00a8cc; border-color: #fff;">Get in Touch</a>
-        <a href="services.html" class="btn-style-two" style="background: transparent; color: #fff; border-color: #fff; margin-left: 15px;">Our Services</a>
+        @if ($organizationPage->cta_button_1_text)
+          <a href="{{ \App\Models\HomePage::resolveUrl($organizationPage->cta_button_1_url) }}" class="btn-style-one" style="background: #fff; color: #00a8cc; border-color: #fff;">{{ $organizationPage->cta_button_1_text }}</a>
+        @endif
+        @if ($organizationPage->cta_button_2_text)
+          <a href="{{ \App\Models\HomePage::resolveUrl($organizationPage->cta_button_2_url) }}" class="btn-style-two" style="background: transparent; color: #fff; border-color: #fff; margin-left: 15px;">{{ $organizationPage->cta_button_2_text }}</a>
+        @endif
       </div>
     </div>
   </section>

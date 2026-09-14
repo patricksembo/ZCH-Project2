@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\NormalizesImages;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 
 class HomePage extends Model
 {
+    use NormalizesImages;
+
     protected $fillable = [
         'title',
         'sliders',
@@ -52,11 +53,19 @@ class HomePage extends Model
         ];
     }
 
-    protected static function booted(): void
+    protected function imageFields(): array
     {
-        static::saving(function (HomePage $homePage): void {
-            $homePage->normalizeImageFields();
-        });
+        return ['about_image', 'bottom_cta_background_image'];
+    }
+
+    protected function imageCollectionFields(): array
+    {
+        return [
+            'sliders' => ['background_image'],
+            'leaders' => ['image'],
+            'news_items' => ['image'],
+            'partners' => ['logo'],
+        ];
     }
 
     public static function current(): self
@@ -92,81 +101,5 @@ class HomePage extends Model
         }
 
         return asset(ltrim($path, '/'));
-    }
-
-    /**
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
-     */
-    public static function normalizeFormImageData(array $data): array
-    {
-        $page = new static;
-
-        $data['about_image'] = $page->normalizeImageValue($data['about_image'] ?? null, requireExists: true);
-        $data['bottom_cta_background_image'] = $page->normalizeImageValue($data['bottom_cta_background_image'] ?? null, requireExists: true);
-        $data['sliders'] = $page->normalizeCollectionImages($data['sliders'] ?? null, ['background_image'], requireExists: true);
-        $data['leaders'] = $page->normalizeCollectionImages($data['leaders'] ?? null, ['image'], requireExists: true);
-        $data['news_items'] = $page->normalizeCollectionImages($data['news_items'] ?? null, ['image'], requireExists: true);
-        $data['partners'] = $page->normalizeCollectionImages($data['partners'] ?? null, ['logo'], requireExists: true);
-
-        return $data;
-    }
-
-    public function normalizeImageFields(): void
-    {
-        $this->about_image = $this->normalizeImageValue($this->about_image);
-        $this->bottom_cta_background_image = $this->normalizeImageValue($this->bottom_cta_background_image);
-        $this->sliders = $this->normalizeCollectionImages($this->sliders, ['background_image']);
-        $this->leaders = $this->normalizeCollectionImages($this->leaders, ['image']);
-        $this->news_items = $this->normalizeCollectionImages($this->news_items, ['image']);
-        $this->partners = $this->normalizeCollectionImages($this->partners, ['logo']);
-    }
-
-    /**
-     * @param  array<int, array<string, mixed>>|null  $items
-     * @param  list<string>  $imageKeys
-     * @return array<int, array<string, mixed>>|null
-     */
-    public function normalizeCollectionImages(?array $items, array $imageKeys, bool $requireExists = false): ?array
-    {
-        if (blank($items)) {
-            return $items;
-        }
-
-        return collect($items)
-            ->map(function (array $item) use ($imageKeys, $requireExists): array {
-                foreach ($imageKeys as $key) {
-                    if (array_key_exists($key, $item)) {
-                        $item[$key] = $this->normalizeImageValue($item[$key], $requireExists);
-                    }
-                }
-
-                return $item;
-            })
-            ->values()
-            ->all();
-    }
-
-    public function normalizeImageValue(mixed $value, bool $requireExists = false): ?string
-    {
-        if (blank($value)) {
-            return null;
-        }
-
-        if (is_array($value)) {
-            $value = Arr::first(array_filter(Arr::wrap($value), fn (mixed $item): bool => filled($item)));
-        }
-
-        if (! is_string($value)) {
-            return null;
-        }
-
-        $path = ltrim($value, '/');
-
-        if ($requireExists && ! Storage::disk('public_assets')->exists($path)) {
-            return null;
-        }
-
-        return $path;
     }
 }

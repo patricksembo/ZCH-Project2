@@ -169,20 +169,15 @@
 
       <div class="appointment-form-card">
         <h2>Book An Appointment</h2>
-        <form action="#" method="post">
+        @if (session('status'))
+          <div style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: #eef8fb; color: #1a2f62; font-weight: 700;">
+            {{ session('status') }}
+          </div>
+        @endif
+        <form action="{{ route('frontend.appointment.submit') }}" method="post">
+          @csrf
           @php
             $selectedDoctor = request('doctor', old('doctor'));
-            $doctors = [
-              'Dr. Soulos Nyirenda',
-              'Dr. Jessica Chakwana',
-              'Dr. Delia Munthali Mabedi',
-              'Dr. Maranatha Banda',
-              'DR. Andyone E-Gov',
-              'Dr. Dzuze',
-              'Mr. Chipembo Soko',
-              'Dr. Maguy Kabeya',
-              'Dr. Olaf Bach',
-            ];
           @endphp
           @if ($selectedDoctor)
             <div style="margin: -6px 0 14px; padding: 12px 14px; border-radius: 10px; background: #eef8fb; color: #1a2f62; font-weight: 700;">
@@ -190,13 +185,11 @@
             </div>
           @endif
           <div class="appointment-form-grid">
-            <select aria-label="Choose Department">
-              <option selected>Choose Department</option>
-              <option>Surgical</option>
-              <option>Maternal &amp; Child</option>
-              <option>Diagnostic</option>
-              <option>Emergency</option>
-              <option>Medical</option>
+            <select aria-label="Choose Department" name="department">
+              <option selected value="">Choose Department</option>
+              @foreach ($departments as $department)
+                <option value="{{ $department->slug }}">{{ $department->name }}</option>
+              @endforeach
             </select>
             <select aria-label="Select Doctor" name="doctor" id="doctorSelect">
               <option selected value="">Select Doctor</option>
@@ -204,10 +197,10 @@
                 <option value="{{ $doctor }}" @selected($selectedDoctor === $doctor)>{{ $doctor }}</option>
               @endforeach
             </select>
-            <input type="text" placeholder="Your Name" aria-label="Your Name">
-            <input type="email" placeholder="Your Email" aria-label="Your Email">
-            <input type="date" aria-label="Appointment Date">
-            <input type="time" aria-label="Appointment Time">
+            <input type="text" name="name" value="{{ old('name') }}" placeholder="Your Name" aria-label="Your Name" required>
+            <input type="email" name="email" value="{{ old('email') }}" placeholder="Your Email" aria-label="Your Email" required>
+            <input type="date" name="appointment_date" placeholder="Appointment Date" aria-label="Appointment Date">
+            <input type="time" name="appointment_time" placeholder="Appointment Time" aria-label="Appointment Time">
           </div>
           @if ($selectedDoctor)
             <div style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: #eef8fb; color: #1a2f62; font-weight: 700;">

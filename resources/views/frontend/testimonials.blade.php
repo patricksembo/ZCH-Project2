@@ -202,113 +202,41 @@
     </div>
 
     <div class="testimonials-grid">
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"The maternity team at Zomba Central Hospital treated me like family. During my delivery, the nurses were so encouraging and professional. I felt safe and cared for every step of the way. My baby boy arrived healthy, and I'll forever be grateful."</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      @foreach ($testimonials as $testimonial)
+        <article class="testimonial-card">
+          <div class="testimonial-top">
+            <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
+            <p class="testimonial-text">&quot;{{ $testimonial->quote }}&quot;</p>
+            <div class="testimonial-rating">
+              @for ($i = 1; $i <= 5; $i++)
+                @if ($i <= floor($testimonial->rating))
+                  <i class="fas fa-star"></i>
+                @elseif ($i - 0.5 <= $testimonial->rating)
+                  <i class="fas fa-star-half-alt"></i>
+                @else
+                  <i class="far fa-star"></i>
+                @endif
+              @endfor
+            </div>
           </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">EB</div>
-          <div>
-            <h3>Esther Banda</h3>
-            <div class="testimonial-tag">Maternity &amp; Childbirth</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> March 2025</div>
+          <div class="testimonial-meta">
+            @if ($testimonial->photo)
+              <img class="testimonial-avatar" style="object-fit:cover;" src="{{ \App\Models\HomePage::assetUrl($testimonial->photo) }}" alt="{{ $testimonial->patient_name }}">
+            @else
+              <div class="testimonial-avatar">{{ $testimonial->initials() }}</div>
+            @endif
+            <div>
+              <h3>{{ $testimonial->patient_name }}</h3>
+              @if ($testimonial->department)
+                <div class="testimonial-tag">{{ $testimonial->department }}</div>
+              @endif
+              @if ($testimonial->date_label)
+                <div class="testimonial-date"><i class="far fa-calendar-alt"></i> {{ $testimonial->date_label }}</div>
+              @endif
+            </div>
           </div>
-        </div>
-      </article>
-
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"After my hernia surgery, I was nervous about recovery, but the surgical ward staff were exceptional. They explained everything, managed my pain with care, and followed up even after discharge. Truly world-class dedication."</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-          </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">JP</div>
-          <div>
-            <h3>John Phiri</h3>
-            <div class="testimonial-tag">General Surgery</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> January 2025</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"My 3-year-old daughter had severe malaria. The pediatric team worked tirelessly, day and night. They not only saved her life but also comforted me as a worried mother. The new children's wing is a blessing for Zomba."</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">GM</div>
-          <div>
-            <h3>Grace Mwale</h3>
-            <div class="testimonial-tag">Pediatrics (Mother)</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> December 2024</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"Living with diabetes requires constant monitoring. The outpatient clinic at Zomba Central Hospital made managing my condition easier. The staff are respectful, medication is consistently available, and the health talks changed my lifestyle."</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">DL</div>
-          <div>
-            <h3>Davie Likongwe</h3>
-            <div class="testimonial-tag">Chronic Care / Diabetes</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> February 2025</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"I was rushed to the emergency department after a road accident. The trauma team acted swiftly, with compassion and skill. Thanks to their fast decision-making and the modern equipment, I recovered faster than expected. Asante sana!"</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">RN</div>
-          <div>
-            <h3>Ruth Nkhoma</h3>
-            <div class="testimonial-tag">Emergency &amp; Trauma</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> November 2024</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="testimonial-card">
-        <div class="testimonial-top">
-          <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
-          <p class="testimonial-text">"Seeking mental health support was never easy for me. But the counseling unit at Zomba Central Hospital is a safe haven. The therapists listened without judgment and guided me back to stability. I'm living proof that healing starts here."</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-          </div>
-        </div>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">HM</div>
-          <div>
-            <h3>Hastings Maluwa</h3>
-            <div class="testimonial-tag">Mental Health &amp; Counseling</div>
-            <div class="testimonial-date"><i class="far fa-calendar-alt"></i> April 2025</div>
-          </div>
-        </div>
-      </article>
+        </article>
+      @endforeach
     </div>
 
     <div class="testimonials-note">

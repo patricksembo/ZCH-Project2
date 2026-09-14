@@ -26,7 +26,7 @@
             <i class="far fa-map"></i>
             <div class="media-body">
               <h3>Location</h3>
-              <p>PO Box 16122 Zomba Central Hospital <br>Zomba, Malawi</p>
+              <p>{!! nl2br(e($contactPage->address)) !!}</p>
             </div>
           </div>
           <div class="media">
@@ -34,8 +34,10 @@
             <div class="media-body">
               <h3>Phone</h3>
               <p>
-                (+265) 123-456-789
-                <br>(+265) 123-456-790
+                {{ $contactPage->phone_1 }}
+                @if ($contactPage->phone_2)
+                  <br>{{ $contactPage->phone_2 }}
+                @endif
               </p>
             </div>
           </div>
@@ -44,8 +46,10 @@
             <div class="media-body">
               <h3>Email</h3>
               <p>
-                info@zomba.mw
-                <br>info@zomba.mw
+                {{ $contactPage->email_1 }}
+                @if ($contactPage->email_2)
+                  <br>{{ $contactPage->email_2 }}
+                @endif
               </p>
             </div>
           </div>
@@ -53,18 +57,22 @@
       </div>
       <div class="col-lg-8 col-md-7">
         <div class="contact-form">
-          <form action="!#" class="row">
+          @if (session('status'))
+            <div class="alert alert-success">{{ session('status') }}</div>
+          @endif
+          <form action="{{ route('frontend.contact.submit') }}" method="POST" class="row">
+            @csrf
             <div class="col-lg-6">
-              <input type="text" name="name" class="form-control main" placeholder="Name" required>
+              <input type="text" name="name" value="{{ old('name') }}" class="form-control main" placeholder="Name" required>
             </div>
             <div class="col-lg-6">
-              <input type="email" class="form-control main" placeholder="Email" required>
+              <input type="email" name="email" value="{{ old('email') }}" class="form-control main" placeholder="Email" required>
             </div>
             <div class="col-lg-12">
-              <input type="text" class="form-control main" placeholder="Phone" required>
+              <input type="text" name="phone" value="{{ old('phone') }}" class="form-control main" placeholder="Phone">
             </div>
             <div class="col-lg-12">
-              <textarea name="message" rows="10" class="form-control main" placeholder="Your message"></textarea>
+              <textarea name="message" rows="10" class="form-control main" placeholder="Your message" required>{{ old('message') }}</textarea>
             </div>
             <div class="col-md-12 text-right">
               <button class="btn btn-style-one" type="submit">Send Message</button>
@@ -79,7 +87,7 @@
 
 <section class="map">
   <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.569262372038!2d35.3101916751678!3d-15.399796885186882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18d90570b4abdb5d%3A0x164984b729c090aa!2sZomba%20Central%20Hospital!5e0!3m2!1sen!2smw!4v1780406463759!5m2!1sen!2smw"
+    src="{{ $contactPage->map_embed_url }}"
     width="1450"
     height="450"
     style="border:0;"

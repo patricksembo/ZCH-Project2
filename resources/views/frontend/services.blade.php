@@ -204,84 +204,23 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/services/service-foura.jpg" alt="Emergency Care team responding quickly">
-          </div>
-          <div class="icon-holder"><i class="fas fa-briefcase-medical"></i></div>
-          <div class="inner">
-            <h3>Emergency Care</h3>
-            <div class="text"><p>24/7 emergency stabilization and urgent treatment for trauma, severe infections, breathing distress, and critical medical events.</p></div>
-            <div class="read-more"><a href="contact.html">Read More <i class="fas fa-arrow-right"></i></a></div>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="100ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/services/service-fivea.jpg" alt="Operation and Surgery unit">
-          </div>
-          <div class="icon-holder"><i class="fas fa-user-md"></i></div>
-          <div class="inner">
-            <h3>Operation &amp; Surgery</h3>
-            <div class="text"><p>Safe surgical procedures with pre-operative evaluation, modern theatre protocols, and structured post-operative recovery support.</p></div>
-            <div class="read-more"><a href="departments.html#surgical">Read More <i class="fas fa-arrow-right"></i></a></div>
+      @foreach ($services as $service)
+        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+          <div class="service-card wow fadeInUp" data-wow-delay="{{ $loop->index * 100 }}ms" data-wow-duration="1200ms">
+            <div class="img-holder">
+              <img loading="lazy" src="{{ \App\Models\HomePage::assetUrl($service->image) ?? asset('images/services/service-foura.jpg') }}" alt="{{ $service->title }}">
+            </div>
+            @if ($service->icon)
+              <div class="icon-holder"><i class="{{ $service->icon }}"></i></div>
+            @endif
+            <div class="inner">
+              <h3>{{ $service->title }}</h3>
+              <div class="text"><p>{{ $service->description }}</p></div>
+              <div class="read-more"><a href="{{ \App\Models\HomePage::resolveUrl($service->link_url) }}">Read More <i class="fas fa-arrow-right"></i></a></div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/slider/slider-bg-1a.jpg" alt="Outdoor checkup consultation">
-          </div>
-          <div class="icon-holder"><i class="fas fa-stethoscope"></i></div>
-          <div class="inner">
-            <h3>Outdoor Checkup</h3>
-            <div class="text"><p>Daily outpatient reviews for adults and children including clinical assessment, routine diagnostics, and follow-up care planning.</p></div>
-            <div class="read-more"><a href="appointment.html">Read More <i class="fas fa-arrow-right"></i></a></div>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="300ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/services/slider-bg-1c.jpg" alt="Ambulance transport service">
-          </div>
-          <div class="icon-holder"><i class="fas fa-ambulance"></i></div>
-          <div class="inner">
-            <h3>Ambulance Service</h3>
-            <div class="text"><p>Rapid transport for emergencies and referrals, with in-transit monitoring and communication to prepare receiving teams.</p></div>
-            <div class="read-more"><a href="contact.html">Read More <i class="fas fa-arrow-right"></i></a></div>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/team/doctor-lab-3a1.jpg" alt="Medicine and pharmacy dispensing">
-          </div>
-          <div class="icon-holder"><i class="fas fa-pills"></i></div>
-          <div class="inner">
-            <h3>Medicine &amp; Pharmacy</h3>
-            <div class="text"><p>Reliable access to prescribed medicines, dosage counseling, and medication safety guidance by licensed pharmacy staff.</p></div>
-            <div class="read-more"><a href="departments.html#medical">Read More <i class="fas fa-arrow-right"></i></a></div>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-        <div class="service-card wow fadeInUp" data-wow-delay="500ms" data-wow-duration="1200ms">
-          <div class="img-holder">
-            <img loading="lazy" src="images/team/1doctor-lab-3a.jpg" alt="Blood testing in a laboratory">
-          </div>
-          <div class="icon-holder"><i class="fas fa-vial"></i></div>
-          <div class="inner">
-            <h3>Blood Testing</h3>
-            <div class="text"><p>Comprehensive lab testing with timely reporting for full blood count, infection screens, and treatment response tracking.</p></div>
-            <div class="read-more"><a href="departments.html#diagnostic">Read More <i class="fas fa-arrow-right"></i></a></div>
-          </div>
-        </div>
-      </div>
+      @endforeach
     </div>
     <div class="services-cta-strip">
       <div class="row align-items-center">

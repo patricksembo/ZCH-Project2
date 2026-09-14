@@ -1,48 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-@php
-    $photos = [
-        [
-            'title' => 'Facility 01',
-            'description' => 'A closer look at one of the hospital spaces that supports daily patient care and service delivery.',
-            'image' => 'images/gallery/gallery-01a.jpg',
-        ],
-        [
-            'title' => 'Facility 02',
-            'description' => 'A gallery view highlighting infrastructure and surroundings across the Zomba Central Hospital campus.',
-            'image' => 'images/gallery/gallery-02a1.jpg',
-        ],
-        [
-            'title' => 'Facility 03',
-            'description' => 'Visual moments from our clinical environment, showing the spaces where services are delivered.',
-            'image' => 'images/gallery/gallery-03a1.jpg',
-            'full' => 'images/gallery/gallery-03a.jpg',
-        ],
-        [
-            'title' => 'Facility 04',
-            'description' => 'A snapshot of hospital infrastructure that reflects our commitment to care, safety, and access.',
-            'image' => 'images/gallery/gallery-04a1.jpg',
-        ],
-        [
-            'title' => 'Facility 05',
-            'description' => 'Images that capture more of the hospital environment, facilities, and day-to-day care settings.',
-            'image' => 'images/gallery/gallery-07a.jpg',
-            'full' => 'images/gallery/gallery-05a.jpg',
-        ],
-        [
-            'title' => 'Facility 06',
-            'description' => 'Another selected view from the hospital showing service areas and facility presentation.',
-            'image' => 'images/gallery/gallery-06a.jpg',
-        ],
-    ];
-
-    $galleryHighlights = [
-        ['value' => count($photos), 'label' => 'Featured Photos'],
-        ['value' => 'Campus', 'label' => 'Hospital Spaces'],
-        ['value' => 'Visual', 'label' => 'Facility Stories'],
-    ];
-@endphp
 
 <style>
   .photos-page {
@@ -366,8 +324,8 @@
           <div class="col-lg-4 col-md-6">
             <div class="gallery-item">
               <figure class="gallery-figure">
-                <img loading="lazy" src="{{ asset($photo['image']) }}" class="img-fluid" alt="{{ $photo['title'] }}">
-                <a data-fancybox="photos" href="{{ asset($photo['full'] ?? $photo['image']) }}" aria-label="Open {{ $photo['title'] }}">
+                <img loading="lazy" src="{{ \App\Models\HomePage::assetUrl($photo['image']) }}" class="img-fluid" alt="{{ $photo['title'] }}">
+                <a data-fancybox="photos" href="{{ \App\Models\HomePage::assetUrl($photo['full_image'] ?? $photo['image']) }}" aria-label="Open {{ $photo['title'] }}">
                   <div class="gallery-overlay">
                     <span><i class="fas fa-search-plus"></i></span>
                   </div>
